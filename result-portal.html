@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Final Term Result 2026 – GBHS Mulla Khailabad</title>
-<meta name="claude:search" content="Student result portal for Government Boys High School Mulla Khailabad, Balochistan, Final Term Examination 2026. Search by roll number, admission number or name to see a student's result, with print, high achievers, post-exam summary and a scrolling principal's message. Maroon, navy, ivory and teal school theme, Primer to Class 7, results loaded live from the school Google Sheet.">
+<meta name="Student result portal for Government Boys High School Mulla Khailabad, Balochistan, Final Term Examination 2026. Search by roll number, admission number or name to see a student's result, with print, high achievers, post-exam summary and a scrolling principal's message. Maroon, navy, ivory and teal school theme, Primer to Class 7, results loaded live from the school Google Sheet.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--g1:#5a1325;--g2:#8b2342;--g3:#f3ecee;--ink:#231a1d;--card:#fff;--gold:#1fa595;--red:#b3202e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -109,7 +109,7 @@ e.innerHTML=`<div class="bar"><button class="btn alt" id="bk">⬅ Back to Home</
 <div class="pb"><i style="width:${p||0}%"></i></div>
 <div class="status st-${r.st}">${ST[r.st]}</div>
 <div class="rem">📝 Remarks: ${REM[r.grade]||''}${r.marks.includes('A')&&!ab?' *(absent in some subject)':''}</div>
-<p style="text-align:center;font-size:12px;color:#6f6569">Principal • Class Incharge • Exam Incharge — GBHS Mulla Khailabad</p></div></div>`;
+<p style="text-align:center;font-size:12px;color:#6f6569">Created by Umer Waheed SST - Science — GBHS Mulla Khailabad</p></div></div>`;
 $('#bk').onclick=()=>{$('#hits').innerHTML='';home();scrollTo(0,0)};$('#pr').onclick=()=>{window.print();toast('If the print window does not open, use Export → PDF on the artifact page.')};scrollTo(0,0)}
 function sel(id,fn){return `<select id="${id}" style="margin-bottom:12px">${have().map(c=>`<option>${c}</option>`).join('')}</select>`}
 function ach(){$('#v-ach').innerHTML=`<div class="card"><h3 style="margin:0">High Achievers — Final Term 2026</h3><div class="msg" style="padding:4px 0 0">Top 3 students of every class</div></div>`+have().map(c=>{const t=D[c].rows.filter(r=>r.st=='P').sort((a,b)=>b.obt-a.obt||a.pos-b.pos).slice(0,3);return`<div class="card"><h3 style="margin:0 0 10px;color:var(--g1)">${c}</h3><div class="pod">${t.map((r,i)=>`<div><div class="m">${['🥇','🥈','🥉'][i]}</div><b>${esc(r.name)}</b><br>S/O ${esc(r.father)}<br><b>${r.obt}/${r.tot} • ${f1(pct(r))}</b></div>`).join('')||'<div class="msg">No data</div>'}</div></div>`}).join('')}
@@ -127,5 +127,5 @@ for(let i=hi+1;i<a.length;i++){const r=a[i];if(!r[ni]||r[0]===''||isNaN(+r[0]))c
 if(!rows.length)return null;const mis=subj.filter(s=>!s[1]);if(mis.length==1){const T=rows[0].tot-subj.reduce((p,s)=>p+s[1],0);if(T>0)mis[0][1]=T}subj.forEach((s,k)=>{if(!s[1])s[1]=Math.max(...rows.map(r=>+r.marks[k]||0))});return{subj,rows}}
 async function live(){let n=0;await Promise.allSettled(CL.map(async c=>{const u=`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:csv&headers=0&`+(GID[c]?`gid=${GID[c]}`:`sheet=${encodeURIComponent(c)}`);const r=await fetch(u);if(!r.ok)throw 0;const d=parse(csv(await r.text()));if(d){const sv=DATA[c];if(sv){if(sv.s.length!=d.subj.length)return;d.subj.forEach((s,k)=>{s[0]=sv.s[k][0];s[1]=sv.s[k][1]})}D[c]=d;n++}}));return n}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>view(b.dataset.v));$('#go').onclick=search;$('#q').onkeydown=e=>{if(e.key=='Enter')search()};
-const sp=$('#splash'),hs=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),800)};setTimeout(hs,5000);fill();$('#ds').textContent='Loading latest results from the school sheet…';live().then(n=>{fill();$('#ds').textContent=n?'Live results loaded.':'Showing the saved final term results.'});
+const sp=$('#splash'),hs=()=>{sp.style.opacity=0;setTimeout(()=>sp.remove(),800)};setTimeout(hs,5000);fill();$('#ds').textContent='Loading latest results from the school sheet…';live().then(n=>{fill();$('#ds').textContent=n?'Live results loaded.':'Showing the final term results.'});
 </script></body></html>
